@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload App</title>
+</head>
+<body>
+  <h2>File Upload</h2>
+  <input type="file" id="file" />
+  <button onclick="upload()">Upload</button>
+
+  <script>
+    async function upload() {
+      const file = document.getElementById("file").files[0];
+      if (!file) return alert("Choose a file");
+
+      const fd = new FormData();
+      fd.append("file", file);
+
+      const res = await fetch("https://YOUR-APP.up.railway.app/api/upload", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer supersecret123"
+        },
+        body: fd
+      });
+
+      alert(await res.text());
+    }
+  </script>
+</body>
+</html>
